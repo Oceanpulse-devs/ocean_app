@@ -1,6 +1,7 @@
 const db = require('../../models');
 const { Op } = require('sequelize');
 const { isSubscriptionEnabled } = require('../config/subscriptionConfig');
+const { createNotification } = require('./notificationController');
 
 class RequestRoomController {
   /**
@@ -152,6 +153,39 @@ class RequestRoomController {
       await slotRecord.update({
         dailySlotsUsed: slotRecord.dailySlotsUsed + 1
       });
+
+      // 8. Notify the owner (buyer) of the Search Insight
+      if (insight.user_id && insight.user_id !== userId) {
+        try {
+          const sellerDisplayName = seller.businessName || seller.fullName || 'A verified seller';
+          await createNotification(
+            insight.user_id,
+            'Seller Interested in Your Search!',
+            `${sellerDisplayName} has what you searched for ("${insight.search_term}"). Tap to view your Request Room!`,
+            'success',
+            'search_insight',
+            {
+              type: 'search_insight_interest',
+              relatedEntityId: String(requestRoom.id),
+              roomId: String(requestRoom.id),
+              insightId: String(insight.id),
+              searchTerm: insight.search_term,
+              sellerId: String(userId),
+              senderId: String(userId),
+              sellerName: sellerDisplayName,
+              currentSellerCount: updatedCount,
+              maxSellerSlots: insight.max_seller_slots
+            },
+            {
+              priority: 'high',
+              targetEntityType: 'request_room',
+              targetEntityId: String(requestRoom.id)
+            }
+          );
+        } catch (notifyErr) {
+          console.error('Failed to notify search insight owner:', notifyErr.message);
+        }
+      }
 
       const remainingSlots = planName === 'surge'
         ? 999999
@@ -437,6 +471,42 @@ class RequestRoomController {
         { status: 'FULFILLED' },
         { where: { id: room.insightId } }
       );
+
+      // Notify the selected seller that the buyer opened a 1-on-1 chat
+      try {
+        const [buyerUser, roomInsight] = await Promise.all([
+          db.UserTable.findByPk(buyerUserId, { attributes: ['id', 'fullName', 'username'] }),
+          room.insightId ? db.BuyerSearchInsight.findByPk(room.insightId, { attributes: ['id', 'search_term'] }) : null
+        ]);
+        const buyerName = buyerUser?.fullName || buyerUser?.username || 'A buyer';
+        const searchTermLabel = roomInsight?.search_term ? ` for "${roomInsight.search_term}"` : '';
+
+        await createNotification(
+          sellerId,
+          'Buyer Selected You!',
+          `${buyerName} selected you from the Request Room${searchTermLabel}. Tap to start chatting!`,
+          'success',
+          'search_insight',
+          {
+            type: 'request_room_selected',
+            relatedEntityId: String(conversation.id),
+            chatId: String(conversation.id),
+            conversationId: String(conversation.id),
+            roomId: String(room.id),
+            insightId: room.insightId ? String(room.insightId) : null,
+            searchTerm: roomInsight?.search_term || null,
+            buyerId: String(buyerUserId),
+            senderId: String(buyerUserId)
+          },
+          {
+            priority: 'high',
+            targetEntityType: 'conversation',
+            targetEntityId: String(conversation.id)
+          }
+        );
+      } catch (notifyErr) {
+        console.error('Failed to notify selected seller:', notifyErr.message);
+      }
 
       res.json({
         success: true,

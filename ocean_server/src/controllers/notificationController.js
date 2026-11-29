@@ -125,6 +125,16 @@ const createNotification = async (userId, title, message, type = 'info', categor
         scheduledFor: options.scheduledFor || null,
         expiresAt: options.expiresAt || null
       });
+
+      // Invalidate cached notification lists for this user so new notifications appear immediately
+      try {
+        const cachedKeys = await redisClient.keys(`notifications:${userId}:*`);
+        if (cachedKeys && cachedKeys.length > 0) {
+          await redisClient.del(cachedKeys);
+        }
+      } catch (cacheErr) {
+        console.warn('Notification Redis cache invalidation warning:', cacheErr.message);
+      }
     }
 
     // Send email notification if allowed
@@ -277,7 +287,7 @@ const getUserNotifications = async (req, res) => {
       // Normalized fields for push/navigation: relatedEntityId, senderId, commentId
       const relatedEntityId = metadata.relatedEntityId || metadata.postId || metadata.productId
         || metadata.groupBuyId || metadata.reportId || metadata.buyerNeedId || metadata.swapDealId
-        || metadata.itemId || null;
+        || metadata.roomId || metadata.insightId || metadata.itemId || null;
       const senderId = metadata.senderId || metadata.userId || metadata.likerId || metadata.followerId
         || metadata.sharerId || metadata.joinerId || metadata.proposerId || null;
 
@@ -343,10 +353,10 @@ const getUserNotifications = async (req, res) => {
 // Map backend type/category to frontend category (social, marketplace, system)
 const mapToFrontendCategory = (type, category) => {
   const socialTypes = ['follow', 'post_like', 'post_comment', 'post_share', 'like', 'share', 'engagement'];
-  const marketplaceTypes = ['product', 'product_like', 'buyer_need', 'swap', 'swap_proposal', 'swap_created', 'swap_accepted', 'swap_rejected', 'auction', 'group_buy', 'seller_application', 'item_saved', 'distress_sale', 'buyer_need_matched'];
+  const marketplaceTypes = ['product', 'product_like', 'buyer_need', 'swap', 'swap_proposal', 'swap_created', 'swap_accepted', 'swap_rejected', 'auction', 'group_buy', 'seller_application', 'item_saved', 'distress_sale', 'buyer_need_matched', 'search_insight', 'search_insight_interest', 'request_room', 'request_room_selected'];
   const t = (type || '').toLowerCase();
   if (socialTypes.includes(t) || category === 'follow') return 'social';
-  if (marketplaceTypes.includes(t) || ['seller_application', 'buyer_need', 'swap', 'group_buy'].includes(category)) return 'marketplace';
+  if (marketplaceTypes.includes(t) || ['seller_application', 'buyer_need', 'swap', 'group_buy', 'search_insight'].includes(category)) return 'marketplace';
   return 'system';
 };
 
