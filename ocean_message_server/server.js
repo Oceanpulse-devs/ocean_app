@@ -296,24 +296,25 @@ app.get(['/health', '/api/health'], async (req, res) => {
   <meta charset="UTF-8" />
   <title>BlueWhale Message Server Health</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg" />
   <style>
     :root {
-      --bg: #020617;
-      --bg-card: #0b1020;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.1);
-      --ok: #22c55e;
-      --warn: #eab308;
-      --error: #ef4444;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2937;
+      --bg: #f4f9fa;
+      --bg-card: #ffffff;
+      --accent: #2f7f88;
+      --accent-soft: rgba(136, 184, 192, 0.18);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --error: #dc2626;
+      --text: #163034;
+      --muted: #58767c;
+      --border: #dcebef;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #020617 0, #020617 55%, #000 100%);
+      background: radial-gradient(circle at top, #e7f3f5 0, #f4f9fa 55%, #ffffff 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -324,12 +325,10 @@ app.get(['/health', '/api/health'], async (req, res) => {
     .container {
       width: 100%;
       max-width: 1080px;
-      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(2,6,23,0.96));
+      background: #ffffff;
       border-radius: 18px;
-      border: 1px solid rgba(148,163,184,0.2);
-      box-shadow:
-        0 24px 80px rgba(0,0,0,0.65),
-        0 0 0 1px rgba(15,23,42,0.9);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(47, 127, 136, 0.1);
       padding: 24px 24px 20px;
       position: relative;
       overflow: hidden;
@@ -339,9 +338,9 @@ app.get(['/health', '/api/health'], async (req, res) => {
       position: absolute;
       inset: -120px;
       background:
-        radial-gradient(circle at 0 0, rgba(34,197,94,0.35), transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(59,130,246,0.25), transparent 55%);
-      opacity: 0.25;
+        radial-gradient(circle at 0 0, rgba(136, 184, 192, 0.25), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(47, 127, 136, 0.12), transparent 55%);
+      opacity: 0.6;
       pointer-events: none;
     }
     .header {
@@ -439,12 +438,11 @@ app.get(['/health', '/api/health'], async (req, res) => {
       z-index: 1;
     }
     .card {
-      background: rgba(15,23,42,0.9);
+      background: #f8fbfc;
       border-radius: 14px;
-      border: 1px solid rgba(31,41,55,0.9);
+      border: 1px solid var(--border);
       padding: 14px 14px 12px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+      box-shadow: 0 8px 24px rgba(47, 127, 136, 0.06);
       position: relative;
       overflow: hidden;
     }
@@ -452,7 +450,7 @@ app.get(['/health', '/api/health'], async (req, res) => {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top left, rgba(34,197,94,0.14), transparent 55%);
+      background: radial-gradient(circle at top left, rgba(136,184,192,0.18), transparent 55%);
       opacity: 0.8;
       pointer-events: none;
     }
@@ -474,9 +472,9 @@ app.get(['/health', '/api/health'], async (req, res) => {
       font-size: 0.7rem;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.4);
-      color: var(--muted);
-      background: rgba(15,23,42,0.9);
+      border: 1px solid #c8e0e5;
+      color: var(--accent);
+      background: #ffffff;
     }
     .metric-main {
       font-size: 1.25rem;
@@ -521,7 +519,7 @@ app.get(['/health', '/api/health'], async (req, res) => {
       z-index: 1;
     }
     .footer a {
-      color: #38bdf8;
+      color: var(--accent);
       text-decoration: none;
       font-weight: 500;
       font-size: 0.78rem;
@@ -532,8 +530,8 @@ app.get(['/health', '/api/health'], async (req, res) => {
     .pill {
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.35);
-      background: rgba(15,23,42,0.9);
+      border: 1px solid var(--border);
+      background: #f8fbfc;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -543,15 +541,16 @@ app.get(['/health', '/api/health'], async (req, res) => {
       height: 6px;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+      box-shadow: 0 0 8px rgba(47,127,136,0.5);
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 0.78rem;
-      background: rgba(15,23,42,0.9);
-      padding: 2px 4px;
+      background: #eef6f8;
+      color: #2f7f88;
+      padding: 2px 6px;
       border-radius: 4px;
-      border: 1px solid rgba(31,41,55,0.9);
+      border: 1px solid #d5e8ec;
     }
     @media (max-width: 640px) {
       .container { padding: 18px 16px 16px; }
@@ -565,7 +564,7 @@ app.get(['/health', '/api/health'], async (req, res) => {
     <header class="header">
       <div class="title-group">
         <h1>
-          <img src="/public/bluewhale.png" alt="BlueWhale" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; vertical-align: middle; margin-right: 8px;" />
+          <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" style="width: 38px; height: 38px; object-fit: contain; background: #ffffff; border: 1px solid #dcebef; border-radius: 10px; vertical-align: middle; margin-right: 8px;" />
           BlueWhale Message Server Health
           <span class="title-pill">Realtime Engine</span>
         </h1>

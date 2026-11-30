@@ -370,24 +370,25 @@ app.get(['/health', '/api/health'], async (req, res) => {
   <meta charset="UTF-8" />
   <title>BlueWhale Backend Health Check</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg" />
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-card: #151a2b;
-      --accent: #00b7ff;
-      --accent-soft: rgba(0, 183, 255, 0.1);
-      --ok: #22c55e;
-      --warn: #eab308;
-      --error: #ef4444;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2937;
+      --bg: #f4f9fa;
+      --bg-card: #ffffff;
+      --accent: #2f7f88;
+      --accent-soft: rgba(136, 184, 192, 0.18);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --error: #dc2626;
+      --text: #163034;
+      --muted: #58767c;
+      --border: #dcebef;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      background: radial-gradient(circle at top, #e7f3f5 0, #f4f9fa 55%, #ffffff 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -398,12 +399,10 @@ app.get(['/health', '/api/health'], async (req, res) => {
     .container {
       width: 100%;
       max-width: 1080px;
-      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      background: #ffffff;
       border-radius: 18px;
-      border: 1px solid rgba(148,163,184,0.2);
-      box-shadow:
-        0 24px 80px rgba(0,0,0,0.65),
-        0 0 0 1px rgba(15,23,42,0.9);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(47, 127, 136, 0.1);
       padding: 24px 24px 20px;
       position: relative;
       overflow: hidden;
@@ -413,9 +412,9 @@ app.get(['/health', '/api/health'], async (req, res) => {
       position: absolute;
       inset: -120px;
       background:
-        radial-gradient(circle at 0 0, rgba(0,183,255,0.35), transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(59,130,246,0.25), transparent 55%);
-      opacity: 0.3;
+        radial-gradient(circle at 0 0, rgba(136, 184, 192, 0.25), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(47, 127, 136, 0.12), transparent 55%);
+      opacity: 0.6;
       pointer-events: none;
     }
     .header {
@@ -513,12 +512,11 @@ app.get(['/health', '/api/health'], async (req, res) => {
       z-index: 1;
     }
     .card {
-      background: rgba(15,23,42,0.88);
+      background: #f8fbfc;
       border-radius: 14px;
-      border: 1px solid rgba(31,41,55,0.9);
+      border: 1px solid var(--border);
       padding: 14px 14px 12px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+      box-shadow: 0 8px 24px rgba(47, 127, 136, 0.06);
       position: relative;
       overflow: hidden;
     }
@@ -526,7 +524,7 @@ app.get(['/health', '/api/health'], async (req, res) => {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top left, rgba(0,183,255,0.12), transparent 55%);
+      background: radial-gradient(circle at top left, rgba(136,184,192,0.18), transparent 55%);
       opacity: 0.8;
       pointer-events: none;
     }
@@ -548,9 +546,9 @@ app.get(['/health', '/api/health'], async (req, res) => {
       font-size: 0.7rem;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.4);
-      color: var(--muted);
-      background: rgba(15,23,42,0.9);
+      border: 1px solid #c8e0e5;
+      color: var(--accent);
+      background: #ffffff;
     }
     .metric-main {
       font-size: 1.25rem;
@@ -606,8 +604,8 @@ app.get(['/health', '/api/health'], async (req, res) => {
     .pill {
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.35);
-      background: rgba(15,23,42,0.9);
+      border: 1px solid var(--border);
+      background: #f8fbfc;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -617,15 +615,16 @@ app.get(['/health', '/api/health'], async (req, res) => {
       height: 6px;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 10px rgba(0,183,255,0.9);
+      box-shadow: 0 0 8px rgba(47,127,136,0.5);
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 0.78rem;
-      background: rgba(15,23,42,0.9);
-      padding: 2px 4px;
+      background: #eef6f8;
+      color: #2f7f88;
+      padding: 2px 6px;
       border-radius: 4px;
-      border: 1px solid rgba(31,41,55,0.9);
+      border: 1px solid #d5e8ec;
     }
     @media (max-width: 640px) {
       .container { padding: 18px 16px 16px; }
@@ -639,7 +638,7 @@ app.get(['/health', '/api/health'], async (req, res) => {
     <header class="header">
       <div class="title-group">
         <h1>
-          <img src="/public/bluewhale.png" alt="BlueWhale" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; vertical-align: middle; margin-right: 8px;" />
+          <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" style="width: 38px; height: 38px; object-fit: contain; background: #ffffff; border: 1px solid #dcebef; border-radius: 10px; vertical-align: middle; margin-right: 8px;" />
           BlueWhale Backend Health
           <span class="title-pill">Core API</span>
         </h1>
@@ -849,15 +848,15 @@ app.get('/verify-email', async (req, res) => {
                         .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
                         .brand-header { text-align: center; margin-bottom: 20px; }
                         .brand-header img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; }
-                        .brand-header .brand-name { font-size: 1.1rem; color: #333; margin-top: 6px; }
+                        .brand-header .brand-name { font-size: 1.15rem; font-weight: 700; color: #2f7f88; margin-top: 6px; }
                         .error { color: #e74c3c; }
                         .success { color: #27ae60; }
-                        .btn { background: #3498db; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px; }
+                        .btn { background: #2f7f88; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: 600; }
                     </style>
                 </head>
                 <body>
                     <div class="container">
-                        <div class="brand-header"><img src="/public/bluewhale.png" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
+                        <div class="brand-header"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
                         <h2 class="error">❌ Invalid Verification Link</h2>
                         <p>The verification link is missing or invalid.</p>
                         <a href="#" onclick="window.close()" class="btn">Close</a>
@@ -923,15 +922,15 @@ app.get('/verify-email', async (req, res) => {
                         .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
                         .brand-header { text-align: center; margin-bottom: 20px; }
                         .brand-header img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; }
-                        .brand-header .brand-name { font-size: 1.1rem; color: #333; margin-top: 6px; }
+                        .brand-header .brand-name { font-size: 1.15rem; font-weight: 700; color: #2f7f88; margin-top: 6px; }
                         .success { color: #27ae60; }
-                        .btn { background: #3498db; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px; }
+                        .btn { background: #2f7f88; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: 600; }
                         .info { background: #e8f4fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
                     </style>
                 </head>
                 <body>
                     <div class="container">
-                        <div class="brand-header"><img src="/public/bluewhale.png" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
+                        <div class="brand-header"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
                         <h2 class="success">🎉 Email Verified Successfully!</h2>
                         <p>Your email has been verified. You can now use all features of BlueWhale.</p>
                         <div class="info">
@@ -958,14 +957,14 @@ app.get('/verify-email', async (req, res) => {
                         .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
                         .brand-header { text-align: center; margin-bottom: 20px; }
                         .brand-header img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; }
-                        .brand-header .brand-name { font-size: 1.1rem; color: #333; margin-top: 6px; }
+                        .brand-header .brand-name { font-size: 1.15rem; font-weight: 700; color: #2f7f88; margin-top: 6px; }
                         .info { color: #3498db; }
-                        .btn { background: #3498db; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px; }
+                        .btn { background: #2f7f88; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: 600; }
                     </style>
                 </head>
                 <body>
                     <div class="container">
-                        <div class="brand-header"><img src="/public/bluewhale.png" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
+                        <div class="brand-header"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
                         <h2 class="info">✅ Email Already Verified</h2>
                         <p>Your email is already verified! You can use all features of BlueWhale.</p>
                         <div class="info">
@@ -992,14 +991,14 @@ app.get('/verify-email', async (req, res) => {
                         .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
                         .brand-header { text-align: center; margin-bottom: 20px; }
                         .brand-header img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; }
-                        .brand-header .brand-name { font-size: 1.1rem; color: #333; margin-top: 6px; }
+                        .brand-header .brand-name { font-size: 1.15rem; font-weight: 700; color: #2f7f88; margin-top: 6px; }
                         .error { color: #e74c3c; }
-                        .btn { background: #3498db; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px; }
+                        .btn { background: #2f7f88; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: 600; }
                     </style>
                 </head>
                 <body>
                     <div class="container">
-                        <div class="brand-header"><img src="/public/bluewhale.png" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
+                        <div class="brand-header"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
                         <h2 class="error">❌ Verification Failed</h2>
                         <p>${result.message || 'The verification link is invalid or has expired.'}</p>
                         <p>Please request a new verification email from the app.</p>
@@ -1023,14 +1022,14 @@ app.get('/verify-email', async (req, res) => {
                     .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
                     .brand-header { text-align: center; margin-bottom: 20px; }
                     .brand-header img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; }
-                    .brand-header .brand-name { font-size: 1.1rem; color: #333; margin-top: 6px; }
+                    .brand-header .brand-name { font-size: 1.15rem; font-weight: 700; color: #2f7f88; margin-top: 6px; }
                     .error { color: #e74c3c; }
-                    .btn { background: #3498db; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px; }
+                    .btn { background: #2f7f88; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 10px; font-weight: 600; }
                 </style>
             </head>
             <body>
                 <div class="container">
-                    <div class="brand-header"><img src="/public/bluewhale.png" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
+                    <div class="brand-header"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /><div class="brand-name">BlueWhale</div></div>
                     <h2 class="error">⚠️ Server Error</h2>
                     <p>Something went wrong. Please try again later.</p>
                     <a href="#" onclick="window.close()" class="btn">Close</a>
@@ -1138,7 +1137,7 @@ app.get('/subscription/success', (req, res) => {
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: radial-gradient(circle at top, #e7f3f5 0%, #f4f9fa 60%, #ffffff 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -1147,14 +1146,17 @@ app.get('/subscription/success', (req, res) => {
         }
         .container {
             background: white;
+            border: 1px solid #dcebef;
             border-radius: 20px;
             padding: 40px;
             max-width: 500px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(47, 127, 136, 0.12);
             text-align: center;
             animation: slideUp 0.5s ease-out;
         }
+        .brand-logo-wrap { margin-bottom: 18px; }
+        .brand-logo-wrap img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
         @keyframes slideUp {
             from {
                 opacity: 0;
@@ -1225,6 +1227,7 @@ app.get('/subscription/success', (req, res) => {
 </head>
 <body>
     <div class="container">
+        <div class="brand-logo-wrap"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /></div>
         <div class="success-icon">
             <svg class="checkmark" viewBox="0 0 52 52">
                 <path d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
@@ -1262,7 +1265,7 @@ app.get('/subscription/error', (req, res) => {
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: radial-gradient(circle at top, #e7f3f5 0%, #f4f9fa 60%, #ffffff 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -1271,14 +1274,17 @@ app.get('/subscription/error', (req, res) => {
         }
         .container {
             background: white;
+            border: 1px solid #dcebef;
             border-radius: 20px;
             padding: 40px;
             max-width: 500px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(47, 127, 136, 0.12);
             text-align: center;
             animation: slideUp 0.5s ease-out;
         }
+        .brand-logo-wrap { margin-bottom: 18px; }
+        .brand-logo-wrap img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
         @keyframes slideUp {
             from {
                 opacity: 0;
@@ -1349,6 +1355,7 @@ app.get('/subscription/error', (req, res) => {
 </head>
 <body>
     <div class="container">
+        <div class="brand-logo-wrap"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /></div>
         <div class="error-icon">
             <svg class="error-mark" viewBox="0 0 52 52">
                 <path d="M16 16 L36 36 M36 16 L16 36"/>
@@ -1385,7 +1392,7 @@ app.get('/subscription/pending', (req, res) => {
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #fad961 0%, #f76b1c 100%);
+            background: radial-gradient(circle at top, #e7f3f5 0%, #f4f9fa 60%, #ffffff 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -1394,14 +1401,17 @@ app.get('/subscription/pending', (req, res) => {
         }
         .container {
             background: white;
+            border: 1px solid #dcebef;
             border-radius: 20px;
             padding: 40px;
             max-width: 500px;
             width: 100%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(47, 127, 136, 0.12);
             text-align: center;
             animation: slideUp 0.5s ease-out;
         }
+        .brand-logo-wrap { margin-bottom: 18px; }
+        .brand-logo-wrap img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
         @keyframes slideUp {
             from {
                 opacity: 0;
@@ -1473,6 +1483,7 @@ app.get('/subscription/pending', (req, res) => {
 </head>
 <body>
     <div class="container">
+        <div class="brand-logo-wrap"><img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" /></div>
         <div class="pending-icon">
             <svg class="pending-mark" viewBox="0 0 52 52">
                 <circle cx="26" cy="26" r="20"/>

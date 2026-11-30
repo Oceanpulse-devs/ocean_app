@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms & Conditions — Bluewhale Marketplace</title>
     <meta name="description" content="Terms of Service and Terms & Conditions for using Bluewhale Marketplace.">
+    <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0077FE;
-            --primary-gradient: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);
-            --dark-bg: #0A0F1D;
-            --card-bg: #121A2D;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #F1F5F9;
-            --text-muted: #94A3B8;
-            --accent-cyan: #00D2FF;
+            --primary: #2F7F88;
+            --primary-gradient: linear-gradient(135deg, #256870 0%, #3E96A0 50%, #7BB2BB 100%);
+            --dark-bg: #F4F9FA;
+            --card-bg: #FFFFFF;
+            --card-border: #DCEBEF;
+            --text-main: #163034;
+            --text-muted: #58767C;
+            --accent-cyan: #2F7F88;
         }
 
         * {
@@ -36,7 +37,7 @@
 
         /* Header Bar */
         header {
-            background: rgba(10, 15, 29, 0.85);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--card-border);
             position: sticky;
@@ -58,15 +59,17 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: #ffffff;
+            color: var(--text-main);
         }
 
         .brand-logo img {
             width: 44px;
             height: 44px;
             object-fit: contain;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 119, 254, 0.3);
+            box-shadow: 0 4px 12px rgba(47, 127, 136, 0.14);
         }
 
         .brand-name {
@@ -94,7 +97,7 @@
 
         /* Main Hero */
         .hero {
-            background: radial-gradient(circle at 50% 0%, rgba(0, 119, 254, 0.15) 0%, rgba(10, 15, 29, 0) 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(136, 184, 192, 0.28) 0%, rgba(244, 249, 250, 0) 70%);
             padding: 60px 24px 40px;
             text-align: center;
         }
@@ -103,8 +106,8 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(0, 119, 254, 0.12);
-            border: 1px solid rgba(0, 119, 254, 0.3);
+            background: #E8F4F6;
+            border: 1px solid #C4E0E5;
             color: var(--accent-cyan);
             padding: 6px 16px;
             border-radius: 20px;
@@ -140,12 +143,12 @@
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 26px rgba(47, 127, 136, 0.06);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .section-card:hover {
-            border-color: rgba(0, 119, 254, 0.3);
+            border-color: #88B8C0;
         }
 
         .section-num {
@@ -162,7 +165,7 @@
             font-family: 'Outfit', sans-serif;
             font-size: 1.5rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--text-main);
             margin-bottom: 16px;
             letter-spacing: -0.01em;
         }
@@ -196,12 +199,12 @@
         }
 
         .disclaimer-box {
-            background: rgba(239, 68, 68, 0.08);
-            border-left: 4px solid #EF4444;
+            background: #FEF2F2;
+            border-left: 4px solid #DC2626;
             padding: 16px 20px;
             border-radius: 0 12px 12px 0;
             margin-top: 16px;
-            color: #FCA5A5;
+            color: #991B1B;
         }
 
         /* Footer */
@@ -220,7 +223,7 @@
         }
 
         footer a:hover {
-            color: #ffffff;
+            color: var(--primary);
         }
 
         @media (max-width: 600px) {
@@ -242,7 +245,7 @@
     <header>
         <div class="header-container">
             <a href="/" class="brand-logo">
-                <img src="/public/bluewhale.png" alt="Bluewhale Logo">
+                <img src="/public/newbluwhalelogo.jpeg" alt="Bluewhale Logo">
                 <span class="brand-name">BLUEWHALE</span>
             </a>
             <nav class="header-links">

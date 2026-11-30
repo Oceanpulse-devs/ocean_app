@@ -21,13 +21,13 @@ const { sendEmail, emailTemplates } = require('../services/emailService');
 const TOKEN_EXPIRY_SECONDS = 15 * 60; // 15 minutes
 const REDIS_PREFIX = 'delete_account:';
 
-// Shared styling: black, white, a little purple
+// Shared styling: clean brand white & coastal teal-green
 const pageStyles = `
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #000;
-    color: #fff;
+    background: #f4f9fa;
+    color: #163034;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -35,55 +35,56 @@ const pageStyles = `
     padding: 20px;
   }
   .container {
-    background: #111;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 32px;
-    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid #dcebef;
+    border-radius: 16px;
+    padding: 36px 32px;
+    max-width: 460px;
     width: 100%;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 32px rgba(47, 127, 136, 0.08);
   }
-  h1 { font-size: 1.5rem; margin-bottom: 8px; color: #fff; }
-  h2 { font-size: 1.25rem; margin-bottom: 16px; color: #e0e0e0; }
-  p { color: #b0b0b0; line-height: 1.6; margin-bottom: 16px; font-size: 14px; }
-  ul { color: #b0b0b0; margin-left: 20px; margin-bottom: 24px; font-size: 14px; line-height: 1.8; }
-  label { display: block; color: #e0e0e0; margin-bottom: 8px; font-size: 14px; }
+  h1 { font-size: 1.5rem; margin-bottom: 10px; color: #163034; }
+  h2 { font-size: 1.25rem; margin-bottom: 16px; color: #2f7f88; }
+  p { color: #547278; line-height: 1.6; margin-bottom: 16px; font-size: 14px; }
+  ul { color: #547278; margin-left: 20px; margin-bottom: 24px; font-size: 14px; line-height: 1.8; }
+  label { display: block; color: #2c4a4f; font-weight: 500; margin-bottom: 8px; font-size: 14px; }
   input[type="email"] {
     width: 100%;
     padding: 12px 16px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 8px;
-    color: #fff;
+    background: #f8fbfc;
+    border: 1px solid #cde2e6;
+    border-radius: 10px;
+    color: #163034;
     font-size: 16px;
     margin-bottom: 20px;
   }
   input[type="email"]:focus {
     outline: none;
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+    border-color: #2f7f88;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(136, 184, 192, 0.28);
   }
   button {
     width: 100%;
     padding: 14px 20px;
-    background: #7c3aed;
-    color: #fff;
+    background: #2f7f88;
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
   }
-  button:hover { background: #6d28d9; }
-  .success { color: #a5f3a5; }
-  .error { color: #fca5a5; margin-bottom: 16px; }
-  .note { font-size: 13px; color: #888; margin-top: 20px; }
-  a { color: #a78bfa; text-decoration: none; }
+  button:hover { background: #256870; }
+  .success { color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 14px; border-radius: 8px; }
+  .error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+  .note { font-size: 13px; color: #6c888e; margin-top: 20px; }
+  a { color: #2f7f88; font-weight: 600; text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .brand-header { text-align: center; margin-bottom: 24px; }
-  .brand-header img { width: 72px; height: 72px; border-radius: 8px; object-fit: contain; }
-  .brand-header .brand-name { font-size: 1.25rem; color: #e0e0e0; margin-top: 8px; }
+  .brand-header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #eaf3f5; }
+  .brand-header img { width: 72px; height: 72px; border-radius: 14px; object-fit: contain; background: #ffffff; }
+  .brand-header .brand-name { font-size: 1.25rem; font-weight: 700; color: #2f7f88; margin-top: 6px; letter-spacing: 0.3px; }
 `;
 
 /**
@@ -102,7 +103,7 @@ const getDeleteAccountForm = (req, res) => {
 <body>
   <div class="container">
     <div class="brand-header">
-      <img src="/public/bluewhale.png" alt="BlueWhale" />
+      <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
       <div class="brand-name">BlueWhale</div>
     </div>
     <h1>Delete Your Account</h1>
@@ -217,7 +218,7 @@ function renderCheckEmailPage() {
 <body>
   <div class="container">
     <div class="brand-header">
-      <img src="/public/bluewhale.png" alt="BlueWhale" />
+      <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
       <div class="brand-name">BlueWhale</div>
     </div>
     <h1>Check Your Email</h1>
@@ -245,7 +246,7 @@ function renderSuccessPage(message) {
 <body>
   <div class="container">
     <div class="brand-header">
-      <img src="/public/bluewhale.png" alt="BlueWhale" />
+      <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
       <div class="brand-name">BlueWhale</div>
     </div>
     <h1>Account Deleted</h1>
@@ -269,7 +270,7 @@ function renderErrorPage(message) {
 <body>
   <div class="container">
     <div class="brand-header">
-      <img src="/public/bluewhale.png" alt="BlueWhale" />
+      <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
       <div class="brand-name">BlueWhale</div>
     </div>
     <h1>Unable to Complete</h1>

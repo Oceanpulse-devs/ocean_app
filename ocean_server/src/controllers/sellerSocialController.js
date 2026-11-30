@@ -165,27 +165,29 @@ class SellerSocialController {
         <!DOCTYPE html>
         <html>
         <head>
-          <title>Social Account Connected</title>
+          <title>Social Account Connected - BlueWhale</title>
           <meta name="viewport" content="width=device-width, initial-scale=1">
+          <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg" />
           <script>
             setTimeout(function() {
               window.location.href = "bluewhalemarketplace://social-connected";
             }, 1000);
           </script>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0f172a; color: #fff; text-align: center; }
-            .card { background: #1e293b; padding: 2rem; border-radius: 16px; max-width: 90%; width: 360px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
-            .icon { font-size: 48px; margin-bottom: 12px; }
-            h2 { margin: 0 0 8px 0; font-size: 20px; color: #38bdf8; }
-            p { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
-            button { background: #0284c7; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; width: 100%; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f4f9fa; color: #163034; text-align: center; }
+            .card { background: #ffffff; border: 1px solid #dcebef; padding: 2rem; border-radius: 18px; max-width: 90%; width: 360px; box-shadow: 0 12px 32px rgba(47, 127, 136, 0.1); }
+            .logo { width: 64px; height: 64px; object-fit: contain; border-radius: 14px; margin-bottom: 12px; }
+            h2 { margin: 0 0 8px 0; font-size: 20px; color: #2f7f88; }
+            p { color: #547278; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+            button { background: #2f7f88; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; width: 100%; }
+            button:hover { background: #256870; }
           </style>
         </head>
         <body>
           <div class="card">
-            <div class="icon">✅</div>
+            <img class="logo" src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
             <h2>Account Connected!</h2>
-            <p>Your social account was linked to Bluewhale Marketplace successfully.</p>
+            <p>Your social account was linked to BlueWhale Marketplace successfully.</p>
             <button onclick="window.close()">Return to App</button>
           </div>
         </body>

@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account Deletion Request — Bluewhale Marketplace</title>
     <meta name="description" content="Submit a request to delete your Bluewhale Marketplace account and personal data.">
+    <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0077FE;
-            --primary-gradient: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);
-            --dark-bg: #0A0F1D;
-            --card-bg: #121A2D;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #F1F5F9;
-            --text-muted: #94A3B8;
-            --accent-cyan: #00D2FF;
+            --primary: #2F7F88;
+            --primary-gradient: linear-gradient(135deg, #256870 0%, #3E96A0 50%, #7BB2BB 100%);
+            --dark-bg: #F4F9FA;
+            --card-bg: #FFFFFF;
+            --card-border: #DCEBEF;
+            --text-main: #163034;
+            --text-muted: #58767C;
+            --accent-cyan: #2F7F88;
         }
 
         * {
@@ -35,7 +36,7 @@
         }
 
         header {
-            background: rgba(10, 15, 29, 0.85);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--card-border);
             position: sticky;
@@ -57,15 +58,17 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: #ffffff;
+            color: var(--text-main);
         }
 
         .brand-logo img {
             width: 44px;
             height: 44px;
             object-fit: contain;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 119, 254, 0.3);
+            box-shadow: 0 4px 12px rgba(47, 127, 136, 0.14);
         }
 
         .brand-name {
@@ -90,7 +93,7 @@
         }
 
         .hero {
-            background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.15) 0%, rgba(10, 15, 29, 0) 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(136, 184, 192, 0.25) 0%, rgba(244, 249, 250, 0) 70%);
             padding: 60px 24px 40px;
             text-align: center;
         }
@@ -99,9 +102,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #FCA5A5;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -128,6 +131,7 @@
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(47, 127, 136, 0.06);
         }
 
         h2 {
@@ -178,16 +182,18 @@
         input[type="email"], input[type="text"], textarea {
             width: 100%;
             padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
+            background: #F8FBFC;
+            border: 1px solid #CDE2E6;
             border-radius: 8px;
-            color: #ffffff;
+            color: var(--text-main);
             font-size: 1rem;
             outline: none;
         }
 
         input:focus, textarea:focus {
             border-color: var(--primary);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(136, 184, 192, 0.25);
         }
 
         button {
@@ -226,7 +232,7 @@
     <header>
         <div class="header-container">
             <a href="/" class="brand-logo">
-                <img src="/public/bluewhale.png" alt="Bluewhale Logo">
+                <img src="/public/newbluwhalelogo.jpeg" alt="Bluewhale Logo">
                 <span class="brand-name">BLUEWHALE</span>
             </a>
             <nav class="header-links">

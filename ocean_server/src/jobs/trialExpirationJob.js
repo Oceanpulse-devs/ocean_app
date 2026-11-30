@@ -1,7 +1,7 @@
 const cron = require('node-cron');
 const { UserSubscription, SubscriptionPlan, UserTable } = require('../../models');
 const { Op } = require('sequelize');
-const { sendEmail } = require('../services/emailService');
+const { sendEmail, getEmailHeader } = require('../services/emailService');
 const { isSubscriptionEnabled } = require('../config/subscriptionConfig');
 
 /**
@@ -80,7 +80,8 @@ class TrialExpirationJob {
               `⏰ Your ${trial.plan.displayName} trial expires in ${days} day${days > 1 ? 's' : ''}!`,
               `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                  <h2 style="color: #2563eb;">Don't lose your premium features!</h2>
+                  ${getEmailHeader()}
+                  <h2 style="color: #2f7f88;">Don't lose your premium features!</h2>
                   <p>Hi ${trial.user.fullName || trial.user.username},</p>
                   <p>Your 30-day free trial of <strong>${trial.plan.displayName}</strong> ends in <strong>${days} day${days > 1 ? 's' : ''}</strong>.</p>
                   <p>Subscribe for only <strong>₦${trial.plan.price}/month</strong> to keep all your premium benefits:</p>
@@ -158,6 +159,7 @@ class TrialExpirationJob {
                 `Your ${trial.plan.displayName} trial has ended`,
                 `
                   <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    ${getEmailHeader()}
                     <h2 style="color: #dc2626;">Your free trial has ended</h2>
                     <p>Hi ${trial.user.fullName || trial.user.username},</p>
                     <p>Your 30-day free trial of <strong>${trial.plan.displayName}</strong> has ended.</p>

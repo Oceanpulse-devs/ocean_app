@@ -6,7 +6,7 @@ const getBaseUrl = (req) => {
 
 const renderPreviewHtml = (data) => {
   const { title, description, imageUrl, url } = data;
-  const logoFallback = `${data.baseUrl}/public/bluewhale.png`;
+  const logoFallback = `${data.baseUrl}/public/newbluwhalelogo.jpeg`;
   const finalImage = imageUrl || logoFallback;
   const safeTitle = (title || 'BlueWhale Marketplace').replace(/"/g, '&quot;');
   const safeDesc = (description || 'Explore products, auctions, and deals on BlueWhale Marketplace.').replace(/"/g, '&quot;');
@@ -17,6 +17,7 @@ const renderPreviewHtml = (data) => {
   <meta charset="UTF-8" />
   <title>${safeTitle} - BlueWhale Marketplace</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="/public/newbluwhalelogo.jpeg" />
   
   <!-- OpenGraph Metadata for WhatsApp, Facebook & Social Cards -->
   <meta property="og:site_name" content="BlueWhale" />
@@ -35,8 +36,8 @@ const renderPreviewHtml = (data) => {
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0b1020;
-      color: #e5e7eb;
+      background-color: #f4f9fa;
+      color: #1e3a3f;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -46,38 +47,64 @@ const renderPreviewHtml = (data) => {
       padding: 20px;
       text-align: center;
     }
-    .card {
-      background: #151a2b;
-      border: 1px solid #1f2937;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 480px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    .brand-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #2f7f88;
     }
-    img {
+    .brand-bar img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #dcebef;
+      margin-bottom: 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dcebef;
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(47, 127, 136, 0.1);
+    }
+    .preview-img {
       width: 100%;
       max-height: 260px;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 16px;
+      background: #f8fbfc;
     }
-    h1 { font-size: 1.25rem; margin: 0 0 8px; color: #ffffff; }
-    p { font-size: 0.9rem; color: #9ca3af; margin: 0 0 20px; }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; color: #163034; }
+    p { font-size: 0.92rem; color: #547278; margin: 0 0 22px; line-height: 1.5; }
     .btn {
       display: inline-block;
-      background: #00b7ff;
+      background: #2f7f88;
       color: #ffffff;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(47, 127, 136, 0.22);
     }
+    .btn:hover { background: #256870; }
   </style>
 </head>
 <body>
+  <div class="brand-bar">
+    <img src="/public/newbluwhalelogo.jpeg" alt="BlueWhale" />
+    <span>BlueWhale</span>
+  </div>
   <div class="card">
-    <img src="${finalImage}" alt="${safeTitle}" />
+    <img class="preview-img" src="${finalImage}" alt="${safeTitle}" />
     <h1>${safeTitle}</h1>
     <p>${safeDesc}</p>
     <a href="${url}" class="btn">Open in BlueWhale App</a>
@@ -172,7 +199,7 @@ module.exports = {
     const html = renderPreviewHtml({
       title: 'BlueWhale Marketplace',
       description: 'Buy, sell, swap, and bid on products with real-time updates on BlueWhale.',
-      imageUrl: `${baseUrl}/public/bluewhale.png`,
+      imageUrl: `${baseUrl}/public/newbluwhalelogo.jpeg`,
       url: `${baseUrl}${req.originalUrl}`,
       baseUrl
     });

@@ -169,11 +169,11 @@ const sendEmail = async (to, subject, message, type = 'info') => {
 
 const getEmailHeader = () => {
   const baseUrl = (process.env.BASE_URL || 'https://oceanpulse.tech').replace(/\/$/, '');
-  const logoUrl = `${baseUrl}/public/bluewhale.png`;
+  const logoUrl = `${baseUrl}/public/newbluwhalelogo.jpeg`;
   return `
-    <div style="text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #eaeaea;">
-      <img src="${logoUrl}" alt="BlueWhale" style="width: 72px; height: 72px; object-fit: contain; border-radius: 12px; margin-bottom: 8px;" />
-      <div style="font-size: 20px; font-weight: 700; color: #1e293b; letter-spacing: 0.5px;">BlueWhale</div>
+    <div style="text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2eff1;">
+      <img src="${logoUrl}" alt="BlueWhale" style="width: 72px; height: 72px; object-fit: contain; background: #ffffff; border-radius: 14px; margin-bottom: 8px;" />
+      <div style="font-size: 20px; font-weight: 700; color: #2f7f88; letter-spacing: 0.5px;">BlueWhale</div>
     </div>
   `;
 };
@@ -655,5 +655,6 @@ const emailTemplates = {
 
 module.exports = {
   sendEmail,
-  emailTemplates
+  emailTemplates,
+  getEmailHeader
 }; 
