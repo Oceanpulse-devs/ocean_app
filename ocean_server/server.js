@@ -1518,6 +1518,63 @@ app.use('/api/top-placement', topPlacementRoutes);
 app.use('/api/spotlight', spotlightRoutes);
 app.use('/api/promotions/analytics', require('./src/routes/promotionAnalyticsRoutes'));
 
+// Global Multer & API Error Handler (must be registered after all routes)
+app.use((err, req, res, next) => {
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    // 1. Handle Multer upload errors (Unexpected field, file size, file count, etc.)
+    if (err instanceof multer.MulterError || err?.name === 'MulterError') {
+        const offendingField = err.field || 'unknown';
+        console.error(
+            `⚠️ [MulterError] ${err.code} (${err.message}) | field="${offendingField}" | route=${req.method} ${req.originalUrl} | user=${req.user?.id || 'guest'}`
+        );
+
+        let statusCode = 400;
+        let userMessage = err.message || 'File upload error';
+
+        if (err.code === 'LIMIT_UNEXPECTED_FILE') {
+            userMessage = `Unexpected file upload field "${offendingField}" (or maximum file count exceeded for "${offendingField}") on ${req.method} ${req.path}.`;
+        } else if (err.code === 'LIMIT_FILE_SIZE') {
+            statusCode = 413;
+            userMessage = `Uploaded file in field "${offendingField}" exceeds the maximum allowed size.`;
+        } else if (err.code === 'LIMIT_FILE_COUNT') {
+            userMessage = 'Too many files uploaded in a single request.';
+        }
+
+        return res.status(statusCode).json({
+            success: false,
+            code: err.code || 'UPLOAD_ERROR',
+            field: err.field || null,
+            message: userMessage
+        });
+    }
+
+    // 2. Handle custom Multer fileFilter validation errors
+    if (
+        err?.message &&
+        (err.message.includes('Only image') ||
+            err.message.includes('Only video') ||
+            err.message.includes('Only GLB/GLTF') ||
+            err.message.includes('Invalid field name'))
+    ) {
+        console.warn(`⚠️ [UploadValidation] ${err.message} | route=${req.method} ${req.originalUrl}`);
+        return res.status(400).json({
+            success: false,
+            code: 'INVALID_UPLOAD_FILE',
+            message: err.message
+        });
+    }
+
+    // 3. Fallback JSON error handler (prevents Express from returning raw HTML stack traces)
+    console.error(`❌ [UnhandledError] ${req.method} ${req.originalUrl}:`, err);
+    return res.status(err.status || err.statusCode || 500).json({
+        success: false,
+        message: err.message || 'Internal server error'
+    });
+});
+
 
 
 // Enhanced database sync with verification
